@@ -149,7 +149,8 @@ const types = {
 const state = {
   index: 0,
   answers: [],
-  theme: "basic"
+  theme: "basic",
+  direction: "forward"
 };
 
 const views = {
@@ -173,7 +174,16 @@ const elements = {
 function showView(name) {
   Object.entries(views).forEach(([key, view]) => {
     view.hidden = key !== name;
+    view.classList.remove("view-enter", "view-enter-forward", "view-enter-back");
   });
+  const activeView = views[name];
+  if (activeView) {
+    void activeView.offsetWidth;
+    activeView.classList.add("view-enter");
+    if (name === "question" || name === "result") {
+      activeView.classList.add(state.direction === "back" ? "view-enter-back" : "view-enter-forward");
+    }
+  }
   window.scrollTo({ top: 0, behavior: "auto" });
 }
 
@@ -231,22 +241,32 @@ function renderQuestion() {
     button.setAttribute("role", "radio");
     button.setAttribute("aria-checked", "false");
     button.textContent = text;
-    button.addEventListener("click", () => answerQuestion(type));
+    button.addEventListener("click", () => answerQuestion(type, button));
     elements.answerList.append(button);
   });
 }
 
-function answerQuestion(type) {
+function answerQuestion(type, selectedButton) {
   state.answers[state.index] = type;
   const questions = themes[state.theme].questions;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (state.index < questions.length - 1) {
-    state.index += 1;
-    renderQuestion();
-  } else {
-    showView("loading");
-    window.setTimeout(() => showResult(calculateType()), 900);
-  }
+  document.querySelectorAll(".answer-button").forEach((button) => {
+    button.setAttribute("aria-checked", String(button === selectedButton));
+  });
+  selectedButton.classList.add("is-selected");
+
+  window.setTimeout(() => {
+    if (state.index < questions.length - 1) {
+      state.direction = "forward";
+      state.index += 1;
+      renderQuestion();
+      showView("question");
+    } else {
+      showView("loading");
+      window.setTimeout(() => showResult(calculateType()), reduceMotion ? 120 : 1050);
+    }
+  }, reduceMotion ? 40 : 220);
 }
 
 function calculateType() {
@@ -392,16 +412,20 @@ function getShareText() {
 document.querySelector("#start-button").addEventListener("click", () => {
   state.index = 0;
   state.answers = [];
+  state.direction = "forward";
   renderQuestion();
   showView("question");
 });
 
 document.querySelector("#back-button").addEventListener("click", () => {
   if (state.index === 0) {
+    state.direction = "back";
     showView("intro");
   } else {
+    state.direction = "back";
     state.index -= 1;
     renderQuestion();
+    showView("question");
   }
 });
 
@@ -410,6 +434,7 @@ document.querySelector("#result-close-button").addEventListener("click", resetDi
 document.querySelector("#restart-button").addEventListener("click", () => {
   state.index = 0;
   state.answers = [];
+  state.direction = "forward";
   const restartUrl = new URL(location.href);
   restartUrl.searchParams.delete("type");
   restartUrl.searchParams.delete("theme");

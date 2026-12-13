@@ -3,17 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ff6c97" />
+    <meta name="theme-color" content="#f04462" />
     <meta name="description" content="簡単な質問で、あなたの性格タイプを診断する無料Webアプリ。" />
-    <title>タイプ診断 - あなたの性格は？</title>
+    <title>Type Palette - あなたの性格タイプ診断</title>
     <link rel="stylesheet" href="./assets/css/styles.css" />
   </head>
   <body>
     <main class="app-shell">
       <section id="intro-view" class="view intro-view" aria-labelledby="intro-title">
         <div class="brand" aria-label="タイプ診断">
-          <span class="brand-mark">H</span>
-          <span>タイプ診断</span>
+          <span class="brand-mark">TP</span>
+          <span>TYPE PALETTE</span>
         </div>
 
         <div class="hero">
@@ -67,10 +67,13 @@
       </section>
 
       <section id="loading-view" class="view loading-view" hidden aria-live="polite">
-        <div class="loading-mark">
+        <div class="loading-mark" aria-hidden="true">
           <span></span><span></span><span></span><span></span>
         </div>
-        <p>あなたのタイプを分析中</p>
+        <p class="loading-title">あなたのタイプを分析中</p>
+        <div class="loading-steps" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
       </section>
 
       <section id="result-view" class="view result-view" hidden aria-labelledby="result-title">
