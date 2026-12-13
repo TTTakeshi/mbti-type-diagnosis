@@ -93,6 +93,30 @@ http://127.0.0.1:4173/?type=INFJ
 
 デプロイ時は、リポジトリのルートに `index.html` が公開される構成にしてください。
 
+### GitHub Pages
+
+リポジトリをGitHubへ公開している場合は、次の手順で公開できます。
+
+1. 変更をリポジトリへコミットし、`main` ブランチへプッシュします。
+2. GitHubのリポジトリで **Settings** を開きます。
+3. 左側メニューの **Pages** を開きます。
+4. **Build and deployment** の **Source** で **Deploy from a branch** を選択します。
+5. ブランチに `main`、フォルダに `/(root)` を指定して **Save** を押します。
+
+公開後は、次のURL形式でアクセスできます。
+
+```text
+https://<GitHubユーザー名>.github.io/<リポジトリ名>/
+```
+
+たとえば、GitHubユーザー名が `sample-user`、リポジトリ名が `mbti-type-diagnosis` の場合は、次のURLになります。
+
+```text
+https://sample-user.github.io/mbti-type-diagnosis/
+```
+
+公開には数分かかる場合があります。リポジトリ名を変更した場合は、上記URLのリポジトリ名部分も合わせて変更してください。
+
 ## 品質基準
 
 - レイアウトはモバイル幅を基準にしています。
