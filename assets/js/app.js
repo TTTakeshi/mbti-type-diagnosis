@@ -150,7 +150,8 @@ const state = {
   index: 0,
   answers: [],
   theme: "basic",
-  direction: "forward"
+  direction: "forward",
+  resultCode: null
 };
 
 const views = {
@@ -220,6 +221,7 @@ function renderThemeList() {
 function resetDiagnosis() {
   state.index = 0;
   state.answers = [];
+  state.resultCode = null;
   showView("intro");
   applyTheme(state.theme);
   history.replaceState({}, "", location.pathname);
@@ -371,6 +373,7 @@ function getThemeDescription(code) {
 
 function showResult(code) {
   const type = types[code];
+  state.resultCode = code;
   document.querySelector("#result-code").textContent = code;
   document.querySelector("#result-title").textContent = type.name;
   document.querySelector("#result-nickname").textContent = type.nickname;
@@ -401,6 +404,161 @@ function showToast(message) {
   elements.toast.classList.add("show");
   window.clearTimeout(showToast.timeout);
   showToast.timeout = window.setTimeout(() => elements.toast.classList.remove("show"), 2200);
+}
+
+function roundRect(context, x, y, width, height, radius) {
+  const r = Math.min(radius, width / 2, height / 2);
+  context.beginPath();
+  context.moveTo(x + r, y);
+  context.arcTo(x + width, y, x + width, y + height, r);
+  context.arcTo(x + width, y + height, x, y + height, r);
+  context.arcTo(x, y + height, x, y, r);
+  context.arcTo(x, y, x + width, y, r);
+  context.closePath();
+}
+
+function wrapCanvasText(context, text, maxWidth) {
+  const lines = [];
+  let line = "";
+
+  Array.from(text).forEach((character) => {
+    const candidate = line + character;
+    if (context.measureText(candidate).width <= maxWidth) {
+      line = candidate;
+    } else {
+      if (line) lines.push(line);
+      line = character;
+    }
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawCanvasLines(context, lines, x, y, lineHeight, maxLines = lines.length) {
+  lines.slice(0, maxLines).forEach((line, index) => {
+    context.fillText(line, x, y + index * lineHeight);
+  });
+}
+
+async function createResultImageBlob() {
+  const code = state.resultCode || document.querySelector("#result-code").textContent;
+  const type = types[code];
+  if (!type) throw new Error("Invalid result type");
+
+  const theme = themes[state.theme];
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas is unavailable");
+
+  context.fillStyle = "#faf9f6";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+
+  context.globalAlpha = 0.15;
+  context.fillStyle = theme.accent;
+  context.beginPath();
+  context.arc(915, 180, 280, 0, Math.PI * 2);
+  context.fill();
+  context.beginPath();
+  context.arc(90, 1180, 220, 0, Math.PI * 2);
+  context.fill();
+  context.globalAlpha = 1;
+
+  context.fillStyle = "#18202f";
+  context.font = "900 34px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+  context.fillText("TYPE PALETTE", 72, 94);
+
+  roundRect(context, 72, 138, 936, 1112, 52);
+  context.fillStyle = "#ffffff";
+  context.shadowColor = "rgba(24, 32, 47, 0.12)";
+  context.shadowBlur = 40;
+  context.shadowOffsetY = 20;
+  context.fill();
+  context.shadowColor = "transparent";
+
+  context.textAlign = "center";
+  context.fillStyle = "#747987";
+  context.font = "700 30px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+  context.fillText(`${theme.label}診断のあなたのタイプ`, 540, 228);
+
+  roundRect(context, 368, 268, 344, 116, 34);
+  context.fillStyle = "#18202f";
+  context.fill();
+  context.fillStyle = "#ffffff";
+  context.font = "900 58px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+  context.fillText(code, 540, 348);
+
+  context.fillStyle = "#18202f";
+  context.font = "900 56px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+  context.fillText(type.name, 540, 466);
+
+  context.fillStyle = theme.accentDark;
+  context.font = "800 32px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+  context.fillText(type.nickname, 540, 528);
+
+  context.textAlign = "left";
+  context.fillStyle = "#747987";
+  context.font = "500 30px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+  const description = document.querySelector("#result-description").textContent;
+  const descriptionLines = wrapCanvasText(context, description, 790).slice(0, 3);
+  drawCanvasLines(context, descriptionLines, 145, 610, 48);
+
+  context.fillStyle = "#18202f";
+  context.font = "900 32px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+  context.fillText(themeSceneLabels[state.theme].trait, 145, 790);
+
+  const traits = Array.from(document.querySelectorAll("#trait-list li")).map((item) => item.textContent);
+  traits.slice(0, 3).forEach((trait, index) => {
+    const y = 850 + index * 112;
+    context.beginPath();
+    context.arc(158, y + 18, 14, 0, Math.PI * 2);
+    context.fillStyle = theme.accent;
+    context.fill();
+
+    context.fillStyle = "#665e67";
+    context.font = "700 28px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+    const traitLines = wrapCanvasText(context, trait, 760).slice(0, 2);
+    drawCanvasLines(context, traitLines, 190, y + 10, 42);
+  });
+
+  context.textAlign = "center";
+  context.fillStyle = "#747987";
+  context.font = "700 24px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+  context.fillText("あなたも診断してみよう", 540, 1190);
+
+  roundRect(context, 72, 1268, 936, 4, 2);
+  context.fillStyle = theme.accent;
+  context.fill();
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error("Failed to create result image"));
+    }, "image/png", 1);
+  });
+}
+
+async function downloadResultImage() {
+  try {
+    const blob = await createResultImageBlob();
+    downloadResultBlob(blob);
+    showToast("結果画像を保存しました");
+  } catch {
+    showToast("画像を生成できませんでした");
+  }
+}
+
+function downloadResultBlob(blob) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  const code = state.resultCode || "result";
+  link.href = url;
+  link.download = `type-palette-${code}.png`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function getShareText() {
@@ -434,6 +592,7 @@ document.querySelector("#result-close-button").addEventListener("click", resetDi
 document.querySelector("#restart-button").addEventListener("click", () => {
   state.index = 0;
   state.answers = [];
+  state.resultCode = null;
   state.direction = "forward";
   const restartUrl = new URL(location.href);
   restartUrl.searchParams.delete("type");
@@ -457,23 +616,27 @@ document.querySelector("#line-button").addEventListener("click", () => {
   window.open(url, "_blank", "noopener,noreferrer");
 });
 
-document.querySelector("#share-button").addEventListener("click", async () => {
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: `${themes[state.theme].label}タイプ診断`,
-        text: getShareText()
-      });
-    } catch (error) {
-      if (error.name !== "AbortError") showToast("シェアできませんでした");
+document.querySelector("#download-image-button").addEventListener("click", downloadResultImage);
+
+document.querySelector("#share-image-button").addEventListener("click", async () => {
+  try {
+    const blob = await createResultImageBlob();
+    const code = state.resultCode || "result";
+    const file = new File([blob], `type-palette-${code}.png`, { type: "image/png" });
+    const shareData = {
+      title: `${themes[state.theme].label}タイプ診断`,
+      text: getShareText(),
+      files: [file]
+    };
+
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: shareData.files })) {
+      await navigator.share(shareData);
+    } else {
+      downloadResultBlob(blob);
+      showToast("このブラウザでは画像シェアできません。画像を保存しました");
     }
-  } else {
-    try {
-      await navigator.clipboard.writeText(getShareText());
-      showToast("結果をコピーしました");
-    } catch {
-      showToast("シェアできませんでした");
-    }
+  } catch (error) {
+    if (error.name !== "AbortError") showToast("画像をシェアできませんでした");
   }
 });
 
