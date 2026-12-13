@@ -131,6 +131,8 @@ button {
   width: 296px;
   height: 310px;
   margin-top: 12px;
+  perspective: 900px;
+  perspective-origin: 50% 42%;
 }
 
 .hero-orbit {
@@ -157,14 +159,25 @@ button {
   width: 202px;
   height: 244px;
   transform: translateX(-50%);
+  transform-style: preserve-3d;
   border: 8px solid white;
   border-radius: 92px 92px 72px 72px;
   background:
+    radial-gradient(circle at 31% 18%, rgba(255, 255, 255, 0.82) 0 8px, transparent 34px),
     radial-gradient(circle at 50% 76%, rgba(255, 255, 255, 0.96) 0 31px, transparent 32px),
-    linear-gradient(145deg, #ff7e9a 0%, var(--pink) 58%, #ef3d66 100%);
+    radial-gradient(circle at 72% 68%, rgba(196, 35, 74, 0.24), transparent 48px),
+    linear-gradient(145deg, #ff98ab 0%, #f04462 52%, #ca234c 100%);
   box-shadow:
-    0 24px 50px rgba(240, 68, 98, 0.18),
+    0 28px 38px rgba(240, 68, 98, 0.24),
+    0 12px 16px rgba(128, 21, 52, 0.10),
+    inset 12px 8px 18px rgba(255, 255, 255, 0.20),
+    inset -16px -18px 20px rgba(174, 29, 68, 0.18),
     inset 0 -12px 0 rgba(189, 41, 68, 0.08);
+}
+
+.hero-card::before,
+.hero-card::after {
+  box-shadow: 0 5px 8px rgba(24, 32, 47, 0.14), inset 3px 3px 5px rgba(255, 255, 255, 0.72);
 }
 
 .hero-card::before,
@@ -197,8 +210,10 @@ button {
   border-radius: 64px 64px 58px 58px;
   background: #fff;
   box-shadow:
-    inset 0 -8px 0 rgba(24, 32, 47, 0.04),
-    0 8px 18px rgba(189, 41, 68, 0.08);
+    inset 8px 6px 12px rgba(255, 255, 255, 0.95),
+    inset -8px -10px 12px rgba(221, 185, 195, 0.24),
+    0 10px 18px rgba(189, 41, 68, 0.12);
+  transform: translateZ(18px);
 }
 
 .hero-ear {
@@ -210,7 +225,11 @@ button {
   border: 8px solid white;
   border-radius: 70% 70% 48% 48%;
   background: linear-gradient(145deg, #ff93a7, var(--pink));
-  box-shadow: 0 10px 18px rgba(240, 68, 98, 0.12);
+  box-shadow:
+    8px 10px 16px rgba(240, 68, 98, 0.16),
+    inset 7px 5px 10px rgba(255, 255, 255, 0.24),
+    inset -5px -8px 8px rgba(180, 30, 69, 0.12);
+  transform-origin: 50% 100%;
 }
 
 .hero-ear::after {
@@ -242,7 +261,11 @@ button {
   border: 7px solid white;
   border-radius: 10px 50% 10px 50%;
   background: #ffd85f;
-  box-shadow: 0 7px 14px rgba(240, 68, 98, 0.12);
+  box-shadow:
+    0 9px 14px rgba(240, 68, 98, 0.14),
+    inset 5px 5px 7px rgba(255, 255, 255, 0.62),
+    inset -5px -5px 7px rgba(203, 153, 40, 0.20);
+  transform-style: preserve-3d;
 }
 
 .hero-sparkle {
@@ -250,7 +273,7 @@ button {
   z-index: 6;
   color: #ffd85f;
   font-size: 18px;
-  text-shadow: 0 2px 0 white;
+  text-shadow: 0 3px 5px rgba(240, 68, 98, 0.18), 0 2px 0 white;
 }
 
 .hero-name {
@@ -363,6 +386,10 @@ button {
   border: 5px solid rgba(255, 255, 255, 0.88);
   border-radius: 50%;
   background: #fff4f6;
+  box-shadow:
+    inset 5px 4px 8px rgba(255, 255, 255, 0.95),
+    inset -5px -5px 8px rgba(240, 68, 98, 0.08);
+  transform: translateX(-50%) translateZ(10px);
 }
 
 .hero-foot {
@@ -744,9 +771,15 @@ button {
   place-items: center;
   border: 3px solid #fff;
   border-radius: 50%;
-  background: #fff;
+  background: radial-gradient(circle at 34% 24%, #fff 0 12%, #fff3f6 58%, #ffdce5 100%);
   font-size: 44px;
-  box-shadow: 0 8px 18px rgba(24, 32, 47, 0.10);
+  box-shadow:
+    0 10px 16px rgba(24, 32, 47, 0.12),
+    inset 5px 5px 9px rgba(255, 255, 255, 0.95),
+    inset -5px -7px 8px rgba(240, 68, 98, 0.10);
+  text-shadow: 0 5px 7px rgba(24, 32, 47, 0.16);
+  transform-style: preserve-3d;
+  animation: character-bob 3.2s ease-in-out infinite;
 }
 
 .character-copy {
@@ -915,7 +948,48 @@ button {
 }
 
 .hero-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
   animation: hero-float 4.8s 900ms ease-in-out infinite;
+}
+
+.ear-left {
+  animation: ear-left-wiggle 4.8s 900ms ease-in-out infinite;
+}
+
+.ear-right {
+  animation: ear-right-wiggle 4.8s 900ms ease-in-out infinite;
+}
+
+.hero-antenna {
+  animation: antenna-bounce 2.4s 1.1s ease-in-out infinite;
+}
+
+.eye {
+  transform-origin: 50% 50%;
+  animation: eye-blink 5.2s 2.4s ease-in-out infinite;
+}
+
+.mouth {
+  animation: smile-wiggle 3.2s 1.2s ease-in-out infinite;
+}
+
+.sparkle-one {
+  animation: sparkle-one 3.1s ease-in-out infinite;
+}
+
+.sparkle-two {
+  animation: sparkle-two 3.8s 600ms ease-in-out infinite;
+}
+
+.foot-left {
+  animation: foot-left-tap 2.8s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+.foot-right {
+  animation: foot-right-tap 2.8s ease-in-out infinite;
+  transform-origin: 30% 70%;
 }
 
 .hero-badge {
@@ -1063,11 +1137,64 @@ button {
 
 @keyframes hero-float {
   0%, 100% {
-    transform: translateX(-50%) translateY(0) rotate(-1deg);
+    transform: translateX(-50%) translateY(0) rotateX(calc(1deg + var(--tilt-x))) rotateY(calc(-2deg + var(--tilt-y))) rotateZ(-1deg);
   }
   50% {
-    transform: translateX(-50%) translateY(-8px) rotate(1deg);
+    transform: translateX(-50%) translateY(-8px) rotateX(calc(-2deg + var(--tilt-x))) rotateY(calc(3deg + var(--tilt-y))) rotateZ(1deg);
   }
+}
+
+@keyframes ear-left-wiggle {
+  0%, 72%, 100% { transform: rotate(-24deg) rotateY(0deg); }
+  82% { transform: rotate(-32deg) rotateY(9deg); }
+  91% { transform: rotate(-18deg) rotateY(-4deg); }
+}
+
+@keyframes ear-right-wiggle {
+  0%, 72%, 100% { transform: rotate(24deg) rotateY(0deg); }
+  82% { transform: rotate(32deg) rotateY(-9deg); }
+  91% { transform: rotate(18deg) rotateY(4deg); }
+}
+
+@keyframes antenna-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(45deg); }
+  45% { transform: translateX(-50%) translateY(-7px) rotate(51deg); }
+  60% { transform: translateX(-50%) translateY(-2px) rotate(39deg); }
+}
+
+@keyframes eye-blink {
+  0%, 44%, 48%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(0.08); }
+}
+
+@keyframes smile-wiggle {
+  0%, 100% { transform: translateX(-50%) scaleX(1); }
+  50% { transform: translateX(-50%) scaleX(1.12) scaleY(1.06); }
+}
+
+@keyframes sparkle-one {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(0.8); opacity: 0.7; }
+  50% { transform: translate(-5px, -10px) rotate(16deg) scale(1.15); opacity: 1; }
+}
+
+@keyframes sparkle-two {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(0.85); opacity: 0.75; }
+  50% { transform: translate(7px, -8px) rotate(-18deg) scale(1.2); opacity: 1; }
+}
+
+@keyframes foot-left-tap {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(-14deg) translateY(-4px); }
+}
+
+@keyframes foot-right-tap {
+  0%, 100% { transform: rotate(8deg) translateY(-4px); }
+  50% { transform: rotate(14deg) translateY(0); }
+}
+
+@keyframes character-bob {
+  0%, 100% { transform: translateY(0) rotateY(-4deg); }
+  50% { transform: translateY(-5px) rotateY(5deg); }
 }
 
 @keyframes badge-in {

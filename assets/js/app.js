@@ -650,6 +650,22 @@ document.querySelector("#line-button").addEventListener("click", () => {
   window.open(url, "_blank", "noopener,noreferrer");
 });
 
+const hero = document.querySelector(".hero");
+const heroCard = document.querySelector(".hero-card");
+
+hero.addEventListener("pointermove", (event) => {
+  const rect = hero.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width - 0.5;
+  const y = (event.clientY - rect.top) / rect.height - 0.5;
+  heroCard.style.setProperty("--tilt-x", `${y * -7}deg`);
+  heroCard.style.setProperty("--tilt-y", `${x * 9}deg`);
+});
+
+hero.addEventListener("pointerleave", () => {
+  heroCard.style.setProperty("--tilt-x", "0deg");
+  heroCard.style.setProperty("--tilt-y", "0deg");
+});
+
 document.querySelector("#download-image-button").addEventListener("click", downloadResultImage);
 
 document.querySelector("#share-image-button").addEventListener("click", async () => {
