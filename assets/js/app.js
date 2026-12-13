@@ -2,6 +2,8 @@ const themes = {
   basic: {
     label: "ベーシック",
     description: "全部で12問。直感で答えて、あなたの性格タイプを見つけよう。",
+    badgeLeft: "ポジティブ",
+    badgeRight: "ふしぎ派",
     accent: "#ff6c97",
     accentDark: "#ec4f80",
     soft: "#fff1f5",
@@ -23,6 +25,8 @@ const themes = {
   love: {
     label: "恋愛",
     description: "恋愛での距離感や伝え方を、12問からのぞいてみよう。",
+    badgeLeft: "ときめき派",
+    badgeRight: "ゆるっと派",
     accent: "#ef6f91",
     accentDark: "#d94f74",
     soft: "#fff0f4",
@@ -44,6 +48,8 @@ const themes = {
   work: {
     label: "職場・仕事",
     description: "会議、チームワーク、仕事の進め方を12問でチェック。",
+    badgeLeft: "成長マニア",
+    badgeRight: "ワークスマート",
     accent: "#4f89d8",
     accentDark: "#3970b8",
     soft: "#edf5ff",
@@ -65,6 +71,8 @@ const themes = {
   oshi: {
     label: "推し活",
     description: "推しへの愛し方やライブ・グッズとの向き合い方を診断。",
+    badgeLeft: "推し活ガチ勢",
+    badgeRight: "推しを癒やす派",
     accent: "#a66bd8",
     accentDark: "#8951b7",
     soft: "#f7effd",
@@ -86,6 +94,8 @@ const themes = {
   travel: {
     label: "旅行",
     description: "旅の計画、移動、楽しみ方のタイプを12問で診断。",
+    badgeLeft: "映えスポット派",
+    badgeRight: "穴場ハンター",
     accent: "#26a6a1",
     accentDark: "#187f7b",
     soft: "#eafaf8",
@@ -107,6 +117,8 @@ const themes = {
   friends: {
     label: "友達・コミュニティ",
     description: "友達との関わり方やコミュニティでの役割を診断。",
+    badgeLeft: "つながり派",
+    badgeRight: "マイペース派",
     accent: "#7b78d8",
     accentDark: "#6260b5",
     soft: "#f1f1ff",
@@ -169,7 +181,9 @@ const elements = {
   progressText: document.querySelector("#progress-text"),
   toast: document.querySelector("#toast"),
   themeList: document.querySelector("#theme-list"),
-  themeDescription: document.querySelector("#theme-description")
+  themeDescription: document.querySelector("#theme-description"),
+  heroBadgeLeft: document.querySelector("#hero-badge-left"),
+  heroBadgeRight: document.querySelector("#hero-badge-right")
 };
 
 function showView(name) {
@@ -197,6 +211,8 @@ function applyTheme(themeId) {
   document.documentElement.style.setProperty("--pink-dark", theme.accentDark);
   document.documentElement.style.setProperty("--pink-soft", theme.soft);
   elements.themeDescription.textContent = theme.description;
+  elements.heroBadgeLeft.textContent = theme.badgeLeft;
+  elements.heroBadgeRight.textContent = theme.badgeRight;
 
   elements.themeList.querySelectorAll(".theme-button").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.theme === themeId));
