@@ -541,6 +541,15 @@ button {
   font-size: 11px;
 }
 
+.traffic-link {
+  margin-top: 8px;
+  color: #8a7e91;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .question-view {
   background: #fff;
 }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f04462" />
+    <title>アクセス分析 | Type Palette</title>
+    <link rel="stylesheet" href="./assets/css/styles.css?v=20261213c" />
+    <link rel="stylesheet" href="./assets/css/traffic.css?v=20261213c" />
+  </head>
+  <body>
+    <main class="traffic-shell">
+      <header class="traffic-header">
+        <a class="traffic-back" href="./" aria-label="診断ページへ戻る">← 診断ページ</a>
+        <div>
+          <p class="traffic-eyebrow">GitHub Traffic</p>
+          <h1>アクセス分析</h1>
+        </div>
+      </header>
+
+      <section class="traffic-summary" aria-label="トラフィック概要">
+        <article class="summary-card">
+          <span>閲覧数</span>
+          <strong id="views-count">-</strong>
+          <small>直近14日</small>
+        </article>
+        <article class="summary-card">
+          <span>閲覧ユニーク数</span>
+          <strong id="views-uniques">-</strong>
+          <small>直近14日</small>
+        </article>
+        <article class="summary-card">
+          <span>クローン数</span>
+          <strong id="clones-count">-</strong>
+          <small>直近14日</small>
+        </article>
+        <article class="summary-card">
+          <span>クローンユニーク数</span>
+          <strong id="clones-uniques">-</strong>
+          <small>直近14日</small>
+        </article>
+      </section>
+
+      <section class="chart-card">
+        <div class="chart-heading">
+          <div>
+            <p class="chart-kicker">14日推移</p>
+            <h2>閲覧数とクローン数</h2>
+          </div>
+          <div class="chart-legend" aria-label="凡例">
+            <span><i class="legend-dot views-dot"></i>閲覧数</span>
+            <span><i class="legend-dot clones-dot"></i>クローン数</span>
+          </div>
+        </div>
+        <div id="traffic-chart" class="traffic-chart" role="img" aria-label="直近14日の閲覧数とクローン数"></div>
+      </section>
+
+      <p id="traffic-updated" class="traffic-updated"></p>
+      <p class="traffic-note">GitHubリポジトリのトラフィック統計です。GitHub Pagesの詳細なアクセスログとは異なる場合があります。</p>
+    </main>
+    <script src="./assets/js/traffic.js?v=20261213c"></script>
+  </body>
+</html>

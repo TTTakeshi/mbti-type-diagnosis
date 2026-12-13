@@ -1,0 +1,204 @@
+.traffic-shell {
+  min-height: 100vh;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.traffic-header {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.traffic-back {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.traffic-header > div {
+  text-align: right;
+}
+
+.traffic-eyebrow,
+.chart-kicker {
+  margin: 0 0 4px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.traffic-header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.traffic-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.summary-card,
+.chart-card {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 30px rgba(78, 54, 84, 0.07);
+}
+
+.summary-card {
+  padding: 18px;
+}
+
+.summary-card span,
+.summary-card small {
+  display: block;
+  color: var(--muted);
+  font-weight: 750;
+}
+
+.summary-card strong {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.chart-card {
+  padding: 22px;
+}
+
+.chart-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.chart-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+.views-dot {
+  background: var(--primary);
+}
+
+.clones-dot {
+  background: #6c7de8;
+}
+
+.traffic-chart {
+  height: 320px;
+  overflow-x: auto;
+}
+
+.traffic-chart svg {
+  width: 100%;
+  min-width: 700px;
+  height: 100%;
+}
+
+.chart-grid {
+  stroke: #ece7ef;
+  stroke-width: 1;
+}
+
+.chart-label {
+  fill: #8e8294;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.views-line,
+.clones-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.views-line {
+  stroke: var(--primary);
+}
+
+.clones-line {
+  stroke: #6c7de8;
+}
+
+.views-area {
+  fill: rgba(240, 68, 98, 0.09);
+}
+
+.chart-point {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.traffic-updated,
+.traffic-note {
+  color: var(--muted);
+  text-align: center;
+}
+
+.traffic-updated {
+  margin: 16px 0 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.traffic-note {
+  margin: 6px auto 0;
+  max-width: 680px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .traffic-shell {
+    padding: 20px 16px 36px;
+  }
+
+  .traffic-header {
+    grid-template-columns: 112px 1fr;
+  }
+
+  .traffic-header h1 {
+    font-size: 25px;
+  }
+
+  .traffic-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart-heading {
+    flex-direction: column;
+  }
+
+  .traffic-chart {
+    height: 280px;
+  }
+}
