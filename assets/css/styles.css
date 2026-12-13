@@ -244,6 +244,43 @@ button {
   line-height: 1.8;
 }
 
+.theme-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 14px;
+}
+
+.theme-button {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.theme-button:first-child {
+  grid-column: 1 / -1;
+}
+
+.theme-button:hover,
+.theme-button:focus-visible {
+  border-color: var(--pink);
+  outline: none;
+}
+
+.theme-button[aria-pressed="true"] {
+  border-color: var(--pink);
+  background: var(--pink-soft);
+  color: var(--pink-dark);
+  box-shadow: 0 6px 16px rgba(255, 108, 151, 0.12);
+}
+
 .primary-button,
 .secondary-button {
   width: 100%;
