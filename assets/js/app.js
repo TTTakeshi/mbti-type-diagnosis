@@ -128,22 +128,22 @@ const themes = {
 };
 
 const types = {
-  ISTJ: { name: "しっかり管理者", nickname: "静かな実行力タイプ", description: "責任感が強く、約束や決めたことを着実にやり遂げる堅実なタイプ。", traits: ["計画的に物事を進める", "細かな点にも気づける", "信頼されると本領を発揮する"] },
-  ISFJ: { name: "心遣いの守り手", nickname: "やさしい支援者タイプ", description: "周囲の人に丁寧で、必要なサポートを静かに続けられる共感力の高いタイプ。", traits: ["相手の変化に気づく", "身近な人を大切にする", "地道な努力を続けられる"] },
-  INFJ: { name: "静かなビジョンナー", nickname: "理想を描く洞察タイプ", description: "人や未来を深く見つめ、長い目で意味ある方向へ導くことを考えるタイプ。", traits: ["直感と洞察が鋭い", "人の本質を大切にする", "自分の信念を持っている"] },
-  INTJ: { name: "戦略的ビルダー", nickname: "未来設計タイプ", description: "目的を明確にし、全体像と方法を組み立てて前進する戦略的なタイプ。", traits: ["論理的に目標を設計する", "改善の余地を見つける", "独立して集中できる"] },
-  ISTP: { name: "クールな職人", nickname: "実践スキルタイプ", description: "観察力と手さばきで、現実の問題を素早く分析・解決するタイプ。", traits: ["トラブルシューティングが得意", "冷静に状況を判断する", "実際に試して学ぶ"] },
-  ISFP: { name: "やさしいクリエイター", nickname: "感性アーティストタイプ", description: "自分の価値観と感性を大切にし、自由な形で世界を彩る穏やかなタイプ。", traits: ["五感が豊かで表現力がある", "人の気持ちを尊重する", "今この瞬間を大切にする"] },
-  INFP: { name: "夢見るアイディアラー", nickname: "理想追求タイプ", description: "内側に強い価値観を持ち、個性や創造性で理想の世界を広げるタイプ。", traits: ["想像力が豊か", "人の可能性を信じる", "自分らしさを大切にする"] },
-  INTP: { name: "知的な探究者", nickname: "論理クリエイタータイプ", description: "好奇心に従って仕組みや法則を探り、新しいアイデアを組み立てるタイプ。", traits: ["問いを深く掘り下げる", "独特の発想を持つ", "客観的に考えられる"] },
-  ESTP: { name: "行動派チャレンジャー", nickname: "今を楽しむ実行タイプ", description: "その場の状況を読み、素早く行動してチャンスをつかむエネルギッシュなタイプ。", traits: ["決断が速い", "臨機応変に対応できる", "行動で人を巻き込める"] },
-  ESFP: { name: "明るいムードメーカー", nickname: "楽しさの発信タイプ", description: "場を明るくし、人とのつながりを通して楽しい体験を広げるタイプ。", traits: ["表現力が豊か", "人を自然と笑顔にする", "新しい体験が好き"] },
-  ENFP: { name: "情熱の発見者", nickname: "可能性エネルギータイプ", description: "人やアイデアの可能性を見つけ、ワクワクを広げながら行動する自由なタイプ。", traits: ["発想とコミュニケーションが豊か", "人の魅力を引き出す", "変化を楽しめる"] },
-  ENTP: { name: "斬新なディスカバラー", nickname: "アイデア革命タイプ", description: "常識にとらわれず、議論や実験を通して新しい答えを発見するタイプ。", traits: ["発想が機転に富む", "課題を面白く変換できる", "挑戦を恐れない"] },
-  ESTJ: { name: "頼れるオーガナイザー", nickname: "現実のリーダータイプ", description: "目的を分かりやすくし、役割や手順を整えてチームを前へ進めるタイプ。", traits: ["責任ある行動ができる", "結果にコミットする", "実務をスムーズにする"] },
-  ESFJ: { name: "温かいサポーター", nickname: "みんなの調整役タイプ", description: "周囲への配慮と実際のサポートで、場を安心できる場所にするタイプ。", traits: ["協調性が高い", "人の役に立つことが好き", "細かな配慮ができる"] },
-  ENFJ: { name: "みんなを導くカリスマ", nickname: "人を育てるリーダータイプ", description: "相手の成長を引き出し、仲間と共有した理想へ向かって導くタイプ。", traits: ["人の強みを見つけられる", "場をまとめられる", "熱意を伝えられる"] },
-  ENTJ: { name: "大胆なチェンジメーカー", nickname: "目標達成リーダータイプ", description: "大きな目標を設定し、必要な仕組みと人を動かして成果を生むタイプ。", traits: ["意思決定が速い", "チームを成果へ導く", "困難な目標に挑める"] }
+  ISTJ: { name: "しっかり管理者", nickname: "静かな実行力タイプ", character: { emoji: "🦔", name: "整とんハリネズミ", caption: "じっくり整える管理係" }, description: "責任感が強く、約束や決めたことを着実にやり遂げる堅実なタイプ。", traits: ["計画的に物事を進める", "細かな点にも気づける", "信頼されると本領を発揮する"] },
+  ISFJ: { name: "心遣いの守り手", nickname: "やさしい支援者タイプ", character: { emoji: "🐰", name: "おもいやりうさぎ", caption: "みんなの心をあたためる" }, description: "周囲の人に丁寧で、必要なサポートを静かに続けられる共感力の高いタイプ。", traits: ["相手の変化に気づく", "身近な人を大切にする", "地道な努力を続けられる"] },
+  INFJ: { name: "静かなビジョンナー", nickname: "理想を描く洞察タイプ", character: { emoji: "🦉", name: "月夜のフクロウ", caption: "静かに未来を見つめる" }, description: "人や未来を深く見つめ、長い目で意味ある方向へ導くことを考えるタイプ。", traits: ["直感と洞察が鋭い", "人の本質を大切にする", "自分の信念を持っている"] },
+  INTJ: { name: "戦略的ビルダー", nickname: "未来設計タイプ", character: { emoji: "🐺", name: "戦略フェネック", caption: "未来を設計するひとりの設計士" }, description: "目的を明確にし、全体像と方法を組み立てて前進する戦略的なタイプ。", traits: ["論理的に目標を設計する", "改善の余地を見つける", "独立して集中できる"] },
+  ISTP: { name: "クールな職人", nickname: "実践スキルタイプ", character: { emoji: "🦦", name: "クールカワウソ", caption: "直感と手さばきで問題を解く" }, description: "観察力と手さばきで、現実の問題を素早く分析・解決するタイプ。", traits: ["トラブルシューティングが得意", "冷静に状況を判断する", "実際に試して学ぶ"] },
+  ISFP: { name: "やさしいクリエイター", nickname: "感性アーティストタイプ", character: { emoji: "🐈", name: "感性ねこ", caption: "自由な発想で世界を彩る" }, description: "自分の価値観と感性を大切にし、自由な形で世界を彩る穏やかなタイプ。", traits: ["五感が豊かで表現力がある", "人の気持ちを尊重する", "今この瞬間を大切にする"] },
+  INFP: { name: "夢見るアイディアラー", nickname: "理想追求タイプ", character: { emoji: "🌸", name: "夢見る子うさぎ", caption: "理想の世界をやさしく描く" }, description: "内側に強い価値観を持ち、個性や創造性で理想の世界を広げるタイプ。", traits: ["想像力が豊か", "人の可能性を信じる", "自分らしさを大切にする"] },
+  INTP: { name: "知的な探究者", nickname: "論理クリエイタータイプ", character: { emoji: "🐙", name: "好奇心タコ", caption: "謎をひらめきで組み立てる" }, description: "好奇心に従って仕組みや法則を探り、新しいアイデアを組み立てるタイプ。", traits: ["問いを深く掘り下げる", "独特の発想を持つ", "客観的に考えられる"] },
+  ESTP: { name: "行動派チャレンジャー", nickname: "今を楽しむ実行タイプ", character: { emoji: "🐆", name: "風乗りチーター", caption: "チャンスを素早くつかむ" }, description: "その場の状況を読み、素早く行動してチャンスをつかむエネルギッシュなタイプ。", traits: ["決断が速い", "臨機応変に対応できる", "行動で人を巻き込める"] },
+  ESFP: { name: "明るいムードメーカー", nickname: "楽しさの発信タイプ", character: { emoji: "🐵", name: "陽気なサル", caption: "笑顔と楽しさをまき散らす" }, description: "場を明るくし、人とのつながりを通して楽しい体験を広げるタイプ。", traits: ["表現力が豊か", "人を自然と笑顔にする", "新しい体験が好き"] },
+  ENFP: { name: "情熱の発見者", nickname: "可能性エネルギータイプ", character: { emoji: "🦊", name: "冒険キツネ", caption: "可能性を追いかけて走る" }, description: "人やアイデアの可能性を見つけ、ワクワクを広げながら行動する自由なタイプ。", traits: ["発想とコミュニケーションが豊か", "人の魅力を引き出す", "変化を楽しめる"] },
+  ENTP: { name: "斬新なディスカバラー", nickname: "アイデア革命タイプ", character: { emoji: "🐲", name: "アイデアドラゴン", caption: "常識をひっくり返す発明家" }, description: "常識にとらわれず、議論や実験を通して新しい答えを発見するタイプ。", traits: ["発想が機転に富む", "課題を面白く変換できる", "挑戦を恐れない"] },
+  ESTJ: { name: "頼れるオーガナイザー", nickname: "現実のリーダータイプ", character: { emoji: "🐶", name: "リーダー柴犬", caption: "頼れるオーガナイザー" }, description: "目的を分かりやすくし、役割や手順を整えてチームを前へ進めるタイプ。", traits: ["責任ある行動ができる", "結果にコミットする", "実務をスムーズにする"] },
+  ESFJ: { name: "温かいサポーター", nickname: "みんなの調整役タイプ", character: { emoji: "🐑", name: "おもいやり羊", caption: "みんなを笑顔にする調整役" }, description: "周囲への配慮と実際のサポートで、場を安心できる場所にするタイプ。", traits: ["協調性が高い", "人の役に立つことが好き", "細かな配慮ができる"] },
+  ENFJ: { name: "みんなを導くカリスマ", nickname: "人を育てるリーダータイプ", character: { emoji: "🦁", name: "ナビライオン", caption: "みんなの強みを引き出す" }, description: "相手の成長を引き出し、仲間と共有した理想へ向かって導くタイプ。", traits: ["人の強みを見つけられる", "場をまとめられる", "熱意を伝えられる"] },
+  ENTJ: { name: "大胆なチェンジメーカー", nickname: "目標達成リーダータイプ", character: { emoji: "🦅", name: "ビジョン鷲", caption: "目標へチームを導くキャプテン" }, description: "大きな目標を設定し、必要な仕組みと人を動かして成果を生むタイプ。", traits: ["意思決定が速い", "チームを成果へ導く", "困難な目標に挑める"] }
 };
 
 const state = {
@@ -377,6 +377,9 @@ function showResult(code) {
   document.querySelector("#result-code").textContent = code;
   document.querySelector("#result-title").textContent = type.name;
   document.querySelector("#result-nickname").textContent = type.nickname;
+  document.querySelector("#character-emoji").textContent = type.character.emoji;
+  document.querySelector("#character-name").textContent = type.character.name;
+  document.querySelector("#character-caption").textContent = type.character.caption;
   document.querySelector("#result-description").textContent = getThemeDescription(code);
   document.querySelector("#result-kicker").textContent = `${themes[state.theme].label}診断のあなたのタイプは`;
 
@@ -497,20 +500,34 @@ async function createResultImageBlob() {
   context.font = "800 32px 'Noto Sans JP', 'Yu Gothic', sans-serif";
   context.fillText(type.nickname, 540, 528);
 
+  roundRect(context, 180, 566, 720, 126, 36);
+  context.fillStyle = theme.soft;
+  context.fill();
+  context.textAlign = "left";
+  context.fillStyle = theme.accentDark;
+  context.font = "900 68px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+  context.fillText(type.character.emoji, 220, 650);
+  context.fillStyle = "#18202f";
+  context.font = "900 30px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+  context.fillText(type.character.name, 330, 620);
+  context.fillStyle = "#747987";
+  context.font = "700 24px 'Noto Sans JP', 'Yu Gothic', sans-serif";
+  context.fillText(type.character.caption, 330, 658);
+
   context.textAlign = "left";
   context.fillStyle = "#747987";
   context.font = "500 30px 'Noto Sans JP', 'Yu Gothic', sans-serif";
   const description = document.querySelector("#result-description").textContent;
   const descriptionLines = wrapCanvasText(context, description, 790).slice(0, 3);
-  drawCanvasLines(context, descriptionLines, 145, 610, 48);
+  drawCanvasLines(context, descriptionLines, 145, 736, 48);
 
   context.fillStyle = "#18202f";
   context.font = "900 32px 'Noto Sans JP', 'Yu Gothic', sans-serif";
-  context.fillText(themeSceneLabels[state.theme].trait, 145, 790);
+  context.fillText(themeSceneLabels[state.theme].trait, 145, 884);
 
   const traits = Array.from(document.querySelectorAll("#trait-list li")).map((item) => item.textContent);
   traits.slice(0, 3).forEach((trait, index) => {
-    const y = 850 + index * 112;
+    const y = 920 + index * 100;
     context.beginPath();
     context.arc(158, y + 18, 14, 0, Math.PI * 2);
     context.fillStyle = theme.accent;
@@ -564,7 +581,8 @@ function downloadResultBlob(blob) {
 function getShareText() {
   const code = document.querySelector("#result-code").textContent;
   const name = document.querySelector("#result-title").textContent;
-  return `わたしの${themes[state.theme].label}タイプは「${code} - ${name}」でした！あなたも診断してみてね。\n${location.href}`;
+  const character = types[code].character;
+  return `わたしの${themes[state.theme].label}タイプは「${code} - ${name}」でした！キャラクターは「${character.emoji} ${character.name}」です。あなたも診断してみてね。\n${location.href}`;
 }
 
 document.querySelector("#start-button").addEventListener("click", () => {

@@ -578,6 +578,59 @@ button {
   font-weight: 900;
 }
 
+.result-character {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--pink-soft), #fff 76%);
+  text-align: left;
+}
+
+.character-emoji {
+  display: grid;
+  width: 74px;
+  height: 74px;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 44px;
+  box-shadow: 0 8px 18px rgba(24, 32, 47, 0.10);
+}
+
+.character-copy {
+  min-width: 0;
+}
+
+.character-kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.character-copy strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.character-copy p {
+  margin: 3px 0 0;
+  color: var(--pink-dark);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
 .result-description {
   margin: 0 auto;
   color: var(--muted);
